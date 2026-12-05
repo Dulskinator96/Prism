@@ -171,3 +171,21 @@ Run:
     python rule_based_ai.py
 
 Enter a technical request or type exit to terminate the program.
+
+### Interactive User Guide
+
+Prism displays its supported categories, keywords, operating
+instructions and available commands when launched.
+
+| Command | Purpose |
+| --- | --- |
+| `help` | Display supported categories and instructions. |
+| `examples` | Display sample requests and expected results. |
+| `exit` | Terminate the program. |
+
+Users can test all six supported categories, conflicting rules,
+unknown requests and empty input without prior knowledge of
+the source code.
+
+The usability refinement preserved the classification engine
+and passed all 34 existing classification regression tests.

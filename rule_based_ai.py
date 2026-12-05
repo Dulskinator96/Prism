@@ -113,24 +113,85 @@ def classify_request(user_input):
         return category, RULES[category][1]
 
 
-def main():
-    """Receive user input and display rule-based recommendations."""
+def show_help():
+    """Display supported categories and operating instructions."""
+    print("\n" + "=" * 64)
+    print("                    P R I S M")
+    print("             Rule-Based AI System")
+    print("=" * 64)
+    print("\nPURPOSE")
+    print("Classify technical requests and recommend an action.")
+    print("\nSUPPORTED KNOWLEDGE DOMAINS")
+    print("-" * 64)
 
-    print("=== PRISM: Rule-Based AI System ===")
-    print("Describe your request or type 'exit' to quit.")
+    for number, (category, (keywords, action)) in enumerate(
+        RULES.items(), start=1
+    ):
+        print(f"{number:02d} | {category}")
+        print(f"     Keywords: {', '.join(keywords)}")
+
+    print("\nHOW TO USE")
+    print("Describe a technical request using supported keywords.")
+    print("Multiple keywords help determine the best category.")
+    print("Equal scores require clarification.")
+    print("Unrecognized requests require additional information.")
+
+    print("\nAVAILABLE COMMANDS")
+    print("  help     - Display this legend and instructions")
+    print("  examples - Display interactive testing examples")
+    print("  exit     - End the session")
+    print("\nExample: Help me debug Python code.")
+    print("=" * 64)
+
+
+def show_examples():
+    """Demonstrate supported categories and fallback behavior."""
+    print("\nEXAMPLE REQUESTS AND EXPECTED RESULTS")
+    print("-" * 64)
+
+    examples = [
+        ("Help me debug Python code.", "Software Development"),
+        ("Optimize my MySQL database query.", "Database Systems"),
+        ("Improve graphics rendering.", "Graphics and Design"),
+        ("My Wi-Fi router has connectivity issues.", "Networking"),
+        ("I need to upgrade my GPU and RAM.", "Computer Hardware"),
+        ("Explain neural networks.", "Artificial Intelligence"),
+        ("Python SQL", "Ambiguous"),
+        ("What should I do today?", "Unknown"),
+    ]
+
+    for request, expected in examples:
+        print(f"Request:  {request}")
+        print(f"Expected: {expected}")
+        print()
+
+    print("Submit an empty request to test input validation.")
+    print("Try these examples or create your own requests.")
+
+
+def main():
+    """Run the interactive Prism interface."""
+    show_help()
 
     while True:
         user_input = input("\nEnter request: ")
+        command = user_input.strip().lower()
 
-        # Rule 10: Terminate when the user enters exit.
-        if user_input.strip().lower() == "exit":
+        if command == "exit":
             print("Prism session ended.")
             break
+        elif command == "help":
+            show_help()
+            continue
+        elif command == "examples":
+            show_examples()
+            continue
 
         category, recommendation = classify_request(user_input)
-
         print(f"Category: {category}")
         print(f"Recommendation: {recommendation}")
+
+
 
 
 if __name__ == "__main__":
